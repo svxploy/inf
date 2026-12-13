@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Данил Антонов — режиссёр</title>
+<meta name="description" content="Данил Антонов — режиссёр короткого метра и рекламных фильмов. Портфолио, проекты, контакты.">
+<style>
+  :root{
+    --bg:#0d0d0f; --surface:#16161a; --text:#ececee; --muted:#9a9aa2;
+    --accent:#e6b31e; --accent2:#c2452d; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  .container{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2{font-weight:700;letter-spacing:.02em}
+  h2{font-size:1.9rem;margin-bottom:18px}
+  h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);border-radius:2px;margin-top:10px}
+  section{padding:72px 0}
+
+  /* Хедер и меню */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid #26262c}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.15rem;color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);font-size:.95rem;padding:8px 2px;transition:color .25s}
+  .nav-links a:hover{color:var(--accent)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:var(--text);margin:5px 0;border-radius:2px}
+
+  /* Герой */
+  #hero{padding:0}
+  .hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:80px 0}
+  .hero-wrap .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;margin-bottom:14px}
+  .hero-wrap h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;margin-bottom:18px}
+  .hero-wrap p{color:var(--muted);max-width:480px;margin-bottom:28px}
+  .btn{display:inline-block;background:var(--accent);color:#111;font-weight:700;padding:13px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(230,179,30,.35)}
+  .hero-photo{border-radius:var(--radius);overflow:hidden;border:1px solid #2b2b31;aspect-ratio:3/4;background:#1c1c21}
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* Обо мне */
+  #about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+  .card{background:var(--surface);border:1px solid #26262c;border-radius:var(--radius);padding:26px}
+  .card h3{margin-bottom:10px;font-size:1.05rem}
+  .card p{color:var(--muted);font-size:.95rem}
+  .card .num{font-size:1.6rem;color:var(--accent);font-weight:800;display:block;margin-bottom:8px}
+
+  /* Портфолио */
+  #works .lead{color:var(--muted);max-width:640px;margin-bottom:30px}
+  .project{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid #26262c;border-radius:var(--radius);overflow:hidden;margin-bottom:26px}
+  .project .meta{padding:26px}
+  .project .tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid #4a3c10;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+  .project h3{margin-bottom:10px}
+  .project p{color:var(--muted);font-size:.95rem}
+  .project svg{height:100%;width:100%;object-fit:cover}
+
+  /* Галерея */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .gallery figure{border-radius:var(--radius);overflow:hidden;border:1px solid #26262c;position:relative;cursor:pointer}
+  .gallery svg{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
+  .gallery figure:hover svg{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;inset:auto 0 0 0;padding:22px 14px 12px;font-size:.85rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+
+  /* Форма */
+  #contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form{background:var(--surface);border:1px solid #26262c;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px}
+  label{font-size:.9rem;color:var(--muted)}
+  input,textarea{width:100%;background:#0f0f12;border:1px solid #2e2e35;border-radius:10px;color:var(--text);padding:12px 14px;font:inherit;margin-top:6px;transition:border .2s}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  input.invalid,textarea.invalid{border-color:#e05555}
+  .hint{font-size:.8rem;min-height:1.2em}
+  .hint.err{color:#e05555}
+  .hint.ok{color:#57b56a}
+  textarea{min-height:120px;resize:vertical}
+  form button{align-self:flex-start;border:0;cursor:pointer}
+
+  /* Футер */
+  footer{border-top:1px solid #26262c;background:#0a0a0c;padding:36px 0 28px}
+  .foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .socials{display:flex;gap:14px}
+  .socials a{width:42px;height:42px;border-radius:50%;background:#1d1d22;display:grid;place-items:center;transition:background .25s,transform .25s}
+  .socials a:hover{background:var(--accent);transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px;fill:#cfcfd6}
+  .socials a:hover svg{fill:#111}
+  .foot .contacts{display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+  .foot .contacts a{color:var(--accent)}
+  .copyright{margin-top:22px;text-align:center;color:var(--muted);font-size:.85rem}
+
+  @media(max-width:860px){
+    .hero-wrap{grid-template-columns:1fr;padding:56px 0}
+    .hero-photo{max-width:340px}
+    #about .cols{grid-template-columns:1fr}
+    .project{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    #contact .wrap{grid-template-columns:1fr}
+    .nav-links{position:absolute;top:64px;right:0;left:0;background:#141418;flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:1px solid #26262c;transform:translateY(-130%);transition:transform .3s}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{display:block;padding:12px 0;border-bottom:1px solid #232329}
+    .burger{display:block}
+  }
+  @media(max-width:560px){
+    section{padding:52px 0}
+    .gallery{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav aria-label="Главное меню">
+      <a class="logo" href="#hero">Данил Антонов</a>
+      <button class="burger" id="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav">
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#works">Работы</a></li>
+        <li><a href="#gallery">Кадры</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-wrap">
+      <div>
+        <p class="kicker">Режиссёр · Санкт-Петербург</p>
+        <h1>Данил Антонов</h1>
+        <p>Ставлю короткий метр, музыкальные клипы и рекламные фильмы. Работаю с историей как с живым материалом: снимаю не «красиво», а точно — так, чтобы кадр работал на замысел.</p>
+        <a class="btn" href="#works">Смотреть работы</a>
+      </div>
+      <div class="hero-photo">
+        <!-- Замените этот SVG на <img src="photo.jpg" alt="Данил Антонов, режиссёр"> с вашим реальным фото -->
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Портрет режиссёра">
+          <rect width="300" height="400" fill="#1c1c21"/>
+          <rect x="0" y="0" width="300" height="60" fill="#26262c"/>
+          <g fill="#0d0d0f">
+            <rect x="0" y="0" width="42" height="26"/><rect x="64" y="0" width="42" height="26"/>
+            <rect x="128" y="0" width="42" height="26"/><rect x="192" y="0" width="42" height="26"/>
+            <rect x="256" y="0" width="42" height="26"/>
+            <rect x="21" y="26" width="42" height="26"/><rect x="85" y="26" width="42" height="26"/>
+            <rect x="149" y="26" width="42" height="26"/><rect x="213" y="26" width="42" height="26"/>
+            <rect x="277" y="26" width="42" height="26"/>
+          </g>
+          <text x="150" y="90" text-anchor="middle" fill="#e6b31e" font-family="monospace" font-size="14">SCENE 01 · TAKE 01</text>
+          <circle cx="150" cy="215" r="62" fill="#2b2b31"/>
+          <circle cx="150" cy="196" r="24" fill="#4a4a52"/>
+          <path d="M 88 300 Q 150 250 212 300 L 212 340 L 88 340 Z" fill="#4a4a52"/>
+          <rect x="0" y="345" width="300" height="55" fill="#121214"/>
+          <text x="150" y="378" text-anchor="middle" fill="#9a9aa2" font-family="monospace" font-size="12">режиссёр · данил антонов</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>Обо мне</h2>
+    <p>Я — Данил Антонов, режиссёр. Начинал с короткометражек, снятых на камеру друзей, и постепенно пришёл к профессиональным съёмкам: драма, документальные зарисовки, клипы и реклама. Люблю историю, где на первый взгляд ничего не происходит, — и нахожу в ней напряжение. На площадке ценю тишину до команды «мотор»: она экономит нам все десять минут после неё.</p>
+    <div class="cols">
+      <div class="card"><span class="num">7+</span><h3>Года в профессии</h3><p>От студенческих короткометражек до коммерческих проектов для брендов.</p></div>
+      <div class="card"><span class="num">20+</span><h3>Завершённых проектов</h3><p>Короткий метр, клипы, рекламные и социальные ролики.</p></div>
+      <div class="card"><span class="num">3</span><h3>Награды фестивалей</h3><p>Дипломы студенческих и региональных кинофестивалей.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="container">
+    <h2>Работы</h2>
+    <p class="lead">Три проекта, которые лучше всего показывают мой режиссёрский почерк: камера как участник сцены, а не наблюдатель.</p>
+
+    <div class="project">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кадр из фильма «Последний рейс»">
+        <rect width="400" height="300" fill="#12141c"/>
+        <rect x="30" y="40" width="340" height="180" rx="6" fill="#1c2030"/>
+        <rect x="30" y="40" width="340" height="180" rx="6" fill="none" stroke="#2c3350" stroke-width="3"/>
+        <rect x="70" y="120" width="60" height="14" rx="3" fill="#e6b31e"/>
+        <rect x="70" y="142" width="120" height="10" rx="3" fill="#3c4360"/>
+        <rect x="70" y="160" width="90" height="10" rx="3" fill="#3c4360"/>
+        <circle cx="260" cy="150" r="38" fill="#c2452d" opacity=".85"/>
+        <circle cx="260" cy="150" r="52" fill="none" stroke="#c2452d" stroke-width="2" opacity=".4"/>
+        <rect x="0" y="220" width="400" height="80" fill="#0b0c12"/>
+        <rect x="60" y="238" width="80" height="42" rx="4" fill="#20242f"/>
+        <rect x="170" y="246" width="110" height="8" rx="3" fill="#3c4360"/>
+        <rect x="170" y="262" width="80" height="8" rx="3" fill="#2c3350"/>
+        <circle cx="340" cy="260" r="16" fill="#e6b31e" opacity=".9"/>
+      </svg>
+      <div class="meta">
+        <span class="tag">Короткий метр</span>
+        <h3>«Последний рейс» (2023)</h3>
+        <p>Драма о водителе ночного такси и его неожиданном пассажире. 12 минут, съёмка почти целиком внутри салона: пространство ограничено, поэтому драматургию ведёт свет фар и мимика. Приз зрительских симпатий на студенческом кинофестивале.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="meta">
+        <span class="tag">Музыкальный клип</span>
+        <h3>«Город в пикселях» (2024)</h3>
+        <p>Клип для петербургской инди-группы: ночной город, снятый на длинном фокусе, и анимированные световые инсталляции. Один непрерывный проход камеры по крыше — технически сложный дубль, ради которого мы неделями ждали нужную погоду.</p>
+      </div>
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кадр из клипа «Город в пикселях»">
+        <rect width="400" height="300" fill="#0b0c14"/>
+        <g fill="#1a1f33">
+          <rect x="0" y="140" width="60" height="160"/><rect x="70" y="90" width="50" height="210"/>
+          <rect x="130" y="170" width="70" height="130"/><rect x="210" y="60" width="55" height="240"/>
+          <rect x="275" y="130" width="60" height="170"/><rect x="345" y="100" width="55" height="200"/>
+        </g>
+        <g fill="#e6b31e" opacity=".8">
+          <rect x="80" y="110" width="8" height="8"/><rect x="100" y="140" width="8" height="8"/>
+          <rect x="220" y="90" width="8" height="8"/><rect x="240" y="120" width="8" height="8"/>
+          <rect x="290" y="160" width="8" height="8"/><rect x="360" y="130" width="8" height="8"/>
+          <rect x="20" y="180" width="8" height="8"/><rect x="150" y="200" width="8" height="8"/>
+        </g>
+        <circle cx="330" cy="52" r="22" fill="#e6b31e"/>
+        <path d="M 0 300 L 400 300 L 400 268 Q 200 240 0 268 Z" fill="#131627"/>
+      </svg>
+    </div>
+
+    <div class="project">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кадр из рекламного фильма «Своё дело»">
+        <rect width="400" height="300" fill="#1a1611"/>
+        <rect x="40" y="60" width="320" height="160" rx="8" fill="#2a2118"/>
+        <rect x="70" y="90" width="90" height="60" rx="4" fill="#e6b31e" opacity=".9"/>
+        <rect x="180" y="90" width="150" height="12" rx="3" fill="#5a4a2c"/>
+        <rect x="180" y="112" width="120" height="12" rx="3" fill="#5a4a2c"/>
+        <rect x="180" y="134" width="140" height="12" rx="3" fill="#4a3c20"/>
+        <rect x="70" y="170" width="260" height="10" rx="3" fill="#4a3c20"/>
+        <g stroke="#c2452d" stroke-width="3" fill="none">
+          <rect x="52" y="52" width="60" height="40"/><path d="M 52 52 l -18 -18 M 112 52 l 18 -18 M 52 92 l -18 18 M 112 92 l 18 18"/>
+        </g>
+        <text x="200" y="262" text-anchor="middle" fill="#9a8a68" font-family="monospace" font-size="14">PRODUCTION · 30 SEC · TVC</text>
+      </svg>
+      <div class="meta">
+        <span class="tag">Реклама</span>
+        <h3>«Своё дело» (2025)</h3>
+        <p>Рекламный фильм для сети локальных мастерских. Задача была жёсткой: за 30 секунд показать реальных людей и не скатиться в стоковую «улыбку за станком». Снимали на реальных производствах, без актёров — заказчик продлил контракт на год.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2>Кадры со съёмок</h2>
+    <div class="gallery">
+      <figure>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Хлопушка">
+          <rect width="400" height="300" fill="#141821"/>
+          <g transform="rotate(-18 200 150)">
+            <rect x="110" y="110" width="180" height="60" rx="6" fill="#20242f" stroke="#3a4152" stroke-width="3"/>
+            <rect x="110" y="82" width="180" height="30" rx="6" fill="#f0f0f2"/>
+            <g fill="#111"><rect x="122" y="82" width="26" height="30"/><rect x="174" y="82" width="26" height="30"/><rect x="226" y="82" width="26" height="30"/><rect x="278" y="82" width="12" height="30"/></g>
+            <rect x="130" y="126" width="80" height="9" rx="3" fill="#e6b31e"/>
+            <rect x="130" y="144" width="60" height="9" rx="3" fill="#4a5266"/>
+          </g>
+        </svg>
+        <figcaption>Хлопушка: дубль первый</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кинопроектор">
+          <rect width="400" height="300" fill="#101018"/>
+          <circle cx="150" cy="110" r="40" fill="none" stroke="#4a5266" stroke-width="10"/>
+          <circle cx="260" cy="110" r="34" fill="none" stroke="#4a5266" stroke-width="10"/>
+          <rect x="180" y="140" width="50" height="70" rx="6" fill="#20242f"/>
+          <circle cx="205" cy="185" r="16" fill="#e6b31e"/>
+          <path d="M 150 150 L 180 155 M 260 150 L 230 155" stroke="#4a5266" stroke-width="5"/>
+          <path d="M 60 240 L 340 240" stroke="#2c3350" stroke-width="6"/>
+        </svg>
+        <figcaption>Просмотр материала</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прожектор на площадке">
+          <rect width="400" height="300" fill="#15120c"/>
+          <rect x="180" y="150" width="40" height="110" fill="#2a2118"/>
+          <rect x="130" y="260" width="140" height="16" rx="6" fill="#2a2118"/>
+          <g transform="rotate(-30 200 120)">
+            <rect x="160" y="90" width="80" height="60" rx="6" fill="#20242f"/>
+          </g>
+          <path d="M 235 70 L 330 30 L 340 130 Z" fill="#e6b31e" opacity=".55"/>
+          <circle cx="200" cy="120" r="14" fill="#e6b31e"/>
+        </svg>
+        <figcaption>Свет готов</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Киноплёнка">
+          <rect width="400" height="300" fill="#101418"/>
+          <rect x="60" y="40" width="280" height="220" fill="#20242f"/>
+          <g fill="#0b0e12">
+            <rect x="60" y="52" width="280" height="16"/><rect x="60" y="232" width="280" height="16"/>
+          </g>
+          <rect x="70" y="90" width="120" height="80" rx="4" fill="#2c3350"/>
+          <circle cx="130" cy="130" r="22" fill="#e6b31e" opacity=".8"/>
+          <rect x="210" y="90" width="120" height="80" rx="4" fill="#2c3350"/>
+          <path d="M 210 170 L 270 110 L 330 170 Z" fill="#c2452d" opacity=".7"/>
+          <rect x="70" y="186" width="260" height="10" rx="3" fill="#3c4360"/>
+        </svg>
+        <figcaption>Отбор материала</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Камера оператора">
+          <rect width="400" height="300" fill="#121018"/>
+          <rect x="120" y="110" width="160" height="90" rx="10" fill="#20242f" stroke="#3a4152" stroke-width="3"/>
+          <circle cx="200" cy="155" r="30" fill="#0b0e12" stroke="#e6b31e" stroke-width="4"/>
+          <circle cx="200" cy="155" r="14" fill="#1c2030"/>
+          <rect x="280" y="130" width="40" height="34" rx="6" fill="#2c3350"/>
+          <rect x="150" y="90" width="60" height="20" rx="4" fill="#2c3350"/>
+          <rect x="100" y="200" width="200" height="14" rx="6" fill="#2c3350"/>
+          <rect x="60" y="214" width="20" height="46" fill="#20242f"/><rect x="320" y="214" width="20" height="46" fill="#20242f"/>
+        </svg>
+        <figcaption>Камера · дубль два</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Контакты</h2>
+    <div class="wrap">
+      <div>
+        <p style="color:var(--muted)">Есть идея клипа, короткого метра или рекламного проекта? Напишите — я всегда открыт для обсуждения сценария, сметы и сроков. Отвечаю в течение рабочего дня.</p>
+        <p style="margin-top:20px">Телефон: <a href="tel:+79991234567" style="color:var(--accent)">+7 (999) 123-45-67</a></p>
+        <p style="margin-top:6px">Email: <a href="mailto:danil.antonov@mail.ru" style="color:var(--accent)">danil.antonov@mail.ru</a></p>
+      </div>
+      <form id="feedbackForm" novalidate>
+        <div>
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" required placeholder="Ваше имя">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+          <div class="hint" id="emailHint"></div>
+        </div>
+        <div>
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" required placeholder="Коротко о вашем проекте"></textarea>
+        </div>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="contacts">
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        <a href="mailto:danil.antonov@mail.ru">danil.antonov@mail.ru</a>
+      </div>
+      <div class="socials">
+        <a href="https://t.me/username" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.3-.5.5-.9.5l.3-4.7L18.6 6.7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.9 11.8c-1-.3-1-1 .2-1.5L20.5 3.6c.8-.3 1.6.2 1.4.8z"/></svg>
+        </a>
+        <a href="https://vk.com/username" target="_blank" rel="noopener" aria-label="VK">
+          <svg viewBox="0 0 24 24"><path d="M12.7 18.4c-5.9 0-9.3-4-9.4-10.8h3c.1 5 2.3 7.2 4 7.6V7.6h2.9v4.4c1.7-.2 3.5-2.2 4.1-4.4h2.8c-.4 2.7-2.4 4.7-3.8 5.5 1.4.7 3.7 2.4 4.5 5.3h-3.1c-.6-1.9-2.2-3.4-4.5-3.6v3.6h-.5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="copyright">© Данил Антонов, 2026. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+  // Бургер-меню
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Валидация формы: email должен содержать @ и корректный формат
+  const form = document.getElementById('feedbackForm');
+  const email = document.getElementById('email');
+  const emailHint = document.getElementById('emailHint');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  email.addEventListener('input', () => {
+    email.classList.remove('invalid');
+    emailHint.textContent = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name');
+    const message = document.getElementById('message');
+    let ok = true;
+
+    if (!name.value.trim()) { name.classList.add('invalid'); ok = false; } else name.classList.remove('invalid');
+
+    if (!emailRe.test(email.value.trim())) {
+      email.classList.add('invalid');
+      emailHint.textContent = email.value.includes('@')
+        ? 'Похоже, после @ нет домена или допущена ошибка.'
+        : 'В email должен быть символ @. Пример: name@mail.ru';
+      emailHint.className = 'hint err';
+      ok = false;
+    } else {
+      email.classList.remove('invalid');
+      emailHint.textContent = '';
+    }
+
+    if (!message.value.trim()) { message.classList.add('invalid'); ok = false; } else message.classList.remove('invalid');
+
+    if (ok) {
+      emailHint.textContent = 'Спасибо! Сообщение отправлено — отвечу в течение дня.';
+      emailHint.className = 'hint ok';
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
